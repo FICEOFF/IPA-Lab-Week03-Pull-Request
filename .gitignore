@@ -1,0 +1,15 @@
+# private keys
+id_rsa
+*.pem
+*.key
+!id_rsa.pub
+
+# python virtual environment
+myenv/
+venv/
+__pycache__/
+*.pyc
+
+# OS junk
+.DS_Store
+Thumbs.db

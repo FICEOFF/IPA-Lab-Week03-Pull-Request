@@ -24,7 +24,7 @@ exit
 ip nat inside source list NAT_ACL interface {{ outside_interface }} vrf {{ vrf_name }} overload
 ip access-list standard MGMT_ACCESS
  permit {{ mgmt_network }} {{ mgmt_wildcard }}
- permit {{ lab306_network }} {{ lab306_wildcard }}
+ permit {{ nat_network }} {{ nat_wildcard }}
  deny any log
 exit
 line vty 0 4

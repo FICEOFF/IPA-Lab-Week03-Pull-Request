@@ -5,8 +5,8 @@ KEY_FILE = r"C:\Users\sarin\.ssh\id_rsa"
 
 MGMT_NETWORK = "172.31.140.0"
 MGMT_WILDCARD = "0.0.0.15"
-LAB306_NETWORK = "192.168.177.0"
-LAB306_WILDCARD = "0.0.0.255"
+NAT_NETWORK = "192.168.177.0"
+NAT_WILDCARD = "0.0.0.255"
 
 BASE = {
     "device_type": "cisco_ios",
@@ -51,8 +51,8 @@ def configure_s1():
         cloud_guest_interface="GigabitEthernet1/1",
         mgmt_network=MGMT_NETWORK,
         mgmt_wildcard=MGMT_WILDCARD,
-        lab306_network=LAB306_NETWORK,
-        lab306_wildcard=LAB306_WILDCARD,
+        nat_network=NAT_NETWORK,
+        nat_wildcard=NAT_WILDCARD,
     )
     push(S1, commands, "S1-P")
 
@@ -71,8 +71,8 @@ def configure_r1():
         networks=networks,
         mgmt_network=MGMT_NETWORK,
         mgmt_wildcard=MGMT_WILDCARD,
-        lab306_network=LAB306_NETWORK,
-        lab306_wildcard=LAB306_WILDCARD,
+        nat_network=NAT_NETWORK,
+        nat_wildcard=NAT_WILDCARD,
     )
     push(R1, commands, "R1-P")
 
@@ -95,8 +95,8 @@ def configure_r2():
         nat_wildcard="0.0.255.255",
         mgmt_network=MGMT_NETWORK,
         mgmt_wildcard=MGMT_WILDCARD,
-        lab306_network=LAB306_NETWORK,
-        lab306_wildcard=LAB306_WILDCARD,
+        nat_network=NAT_NETWORK,
+        nat_wildcard=NAT_WILDCARD,
     )
     push(R2, commands, "R2-P")
 

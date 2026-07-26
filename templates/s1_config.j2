@@ -1,0 +1,19 @@
+vlan {{ vlan_id }}
+ name CONTROL-DATA
+exit
+interface {{ r2_facing_interface }}
+ switchport mode access
+ switchport access vlan {{ vlan_id }}
+exit
+interface {{ cloud_guest_interface }}
+ switchport mode access
+ switchport access vlan {{ vlan_id }}
+exit
+ip access-list standard MGMT_ACCESS
+ permit {{ mgmt_network }} {{ mgmt_wildcard }}
+ permit {{ lab306_network }} {{ lab306_wildcard }}
+ deny any log
+exit
+line vty 0 4
+ access-class MGMT_ACCESS in
+exit

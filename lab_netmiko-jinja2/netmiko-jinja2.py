@@ -85,14 +85,14 @@ def configure_r2():
     ]
     commands = render(
         "r2_config.j2",
-        vrf_name="control-data",
         ospf_process=1,
         loopback_ip="10.140.100.2",
         networks=networks,
         outside_interface="GigabitEthernet0/3",
         inside_interfaces=["GigabitEthernet0/1", "GigabitEthernet0/2"],
         nat_network="10.140.0.0",
-        nat_wildcard="0.0.255.255",
+         vrf_name="control-data",
+       nat_wildcard="0.0.255.255",
         mgmt_network=MGMT_NETWORK,
         mgmt_wildcard=MGMT_WILDCARD,
         nat_network=NAT_NETWORK,
